@@ -1,6 +1,8 @@
 package mid
 
-// Window returns a subslice that aliases the original backing array.
+// Window returns an independent copy of s[i:j].
 func Window(s []byte, i, j int) []byte {
-	return s[i:j]
+	out := make([]byte, j-i)
+	copy(out, s[i:j])
+	return out
 }
